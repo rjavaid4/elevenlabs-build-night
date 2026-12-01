@@ -30,7 +30,7 @@ URL options: `?pace=1.05` makes the AI faster, `?laps=3` changes the race length
 The agent's system prompt is in [agent/commentator-prompt.md](agent/commentator-prompt.md). Authentication must be off (a public agent) so the game can connect with just the agent ID.
 
 ## Demo
-Video: _link coming_
+**Demo video (1:23, bot driving, live ElevenLabs commentary):** https://rjavaid4.github.io/elevenlabs-build-night/demo.mp4
 
 Devpost write-up: [DEVPOST.md](DEVPOST.md)
 

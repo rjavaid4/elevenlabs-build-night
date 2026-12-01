@@ -42,7 +42,7 @@ javascript, html5, canvas, vite, elevenlabs, elevenlabs-agents, github-pages
 ## Links
 - Try it: https://rjavaid4.github.io/elevenlabs-build-night/
 - Code: https://github.com/rjavaid4/elevenlabs-build-night
-- Video: _paste your unlisted YouTube link_
+- Video: https://rjavaid4.github.io/elevenlabs-build-night/demo.mp4 (or your unlisted YouTube link)
 
 ## Team
 Solo (no teammates to add).
