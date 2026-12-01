@@ -1,5 +1,6 @@
 import { createRace, formatTime, KMH } from "./game.js";
 import { createRenderer } from "./render.js";
+import { createRenderer3D } from "./render3d.js";
 import { createCommentator } from "./commentator.js";
 import { playSound } from "./sounds.js";
 
@@ -7,12 +8,32 @@ const params = new URLSearchParams(location.search);
 const AGENT_ID = params.has("nocomm") ? "" : params.get("agent") || import.meta.env.VITE_ELEVENLABS_AGENT_ID; // ?nocomm races without commentary
 const AI_PACE = Number(params.get("pace")) || 0.95; // ?pace=1.05 makes the AI faster
 const LAPS = Number(params.get("laps")) || 3;
+const AUTOPILOT = params.has("autopilot"); // ?autopilot: a bot drives (used to record the demo video)
+
+// Bot driver: throttle and brake to the racing line's speed; the steering assist does the steering.
+// It pushes a little too hard on purpose, so it runs wide now and then (the commentator roasts it).
+function botInput() {
+  const p = race.player;
+  const limit = race.track.limit[p.idx ?? 0] * 1.04;
+  return { up: p.speed < limit, down: p.speed > limit + 40, left: false, right: false };
+}
 
 const $ = (id) => document.getElementById(id);
 const canvas = $("game");
 
 let race = createRace({ playerName: "Raahim", aiPace: AI_PACE, laps: LAPS });
-const renderer = createRenderer(canvas, race.track);
+// 3D chase cam by default; ?view=2d for the top-down view.
+const VIEW = params.get("view") === "2d" ? "2d" : "3d";
+let renderer;
+if (VIEW === "3d") {
+  try {
+    renderer = createRenderer3D(canvas, race.track, $("mini"));
+    document.body.classList.add("view3d");
+  } catch (err) {
+    console.warn("3D view unavailable, using 2D", err);
+  }
+}
+renderer = renderer || createRenderer(canvas, race.track);
 let commentator = null;
 
 // --- input ---------------------------------------------------------------
@@ -136,7 +157,7 @@ let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  race.update(dt, input);
+  race.update(dt, AUTOPILOT && race.phase === "racing" ? botInput() : input);
   renderer.draw(race, dt);
   if (!$("hud").hidden) updateHud(dt);
   requestAnimationFrame(frame);

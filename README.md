@@ -5,7 +5,7 @@
 Built solo at the Agentic AI @ UIUC x ElevenLabs Voice Agents Build Night (Nov 30, 2026).
 
 ## How it works
-- **The game** (plain JS + canvas): the real Spa-Francorchamps layout (from the open f1-circuits GeoJSON dataset) with Ardennes forest, arcade car physics with smoothed steering and a steering assist that follows the track when you let go, 5 AI rivals, 3 laps, F1-style timing tower, start lights. You start last.
+- **The game** (plain JS, three.js 3D chase cam + canvas 2D view): the real Spa-Francorchamps layout (from the open f1-circuits GeoJSON dataset) with Ardennes forest, arcade car physics with smoothed steering and a steering assist that follows the track when you let go, 5 AI rivals, 3 laps, F1-style timing tower, start lights. You start last.
 - **The commentator** is an ElevenLabs voice agent. The game detects race events (off track, overtakes, lost places, taking the lead, laps, crawling, wrong way, the finish) and streams them into the live conversation.
 - **It never goes silent:** every time the agent finishes a line, the game immediately sends the next race update (live position, gaps, speed, and what just happened), so the commentary flows nonstop for the whole race. The mic stays muted: the agent only reacts to your driving.
 
