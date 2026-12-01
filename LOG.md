@@ -38,6 +38,9 @@ Add an entry each time you finish something, get stuck, or change plans. Newest 
 ### 2026-11-30
 - Created this log.
 - Created public repo.
+- Picked the idea: "Lights Out", a top-down F1 game with a live ElevenLabs commentator that roasts you off track and hypes you when you win.
+- Built the race engine (track, physics, 5 AI cars, laps, positions, events) and tested it headless: a simulated driver goes P6 to P1, goes off track, and finishes.
+- Wired the commentator: each time the agent finishes a line, the game sends the next race update with sendUserMessage, so it never goes quiet. Mic stays muted.
 
 ## Decisions
 | Decision | Why | Alternatives skipped |

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lights Out</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" hidden>
+    <div id="tower"></div>
+    <div id="topbar">
+      <div><small>LAP</small><b id="lap">1/4</b></div>
+      <div><small>TIME</small><b id="timer">0:00.0</b></div>
+      <div><small>BEST</small><b id="best">--</b></div>
+    </div>
+    <div id="speed"><b id="kmh">0</b><small>KM/H</small></div>
+    <div id="ticker"></div>
+    <div id="offtrack" hidden>OFF TRACK</div>
+    <div id="commentary">
+      <div id="live"><span class="dot"></span>LIVE COMMENTARY<span id="bars"><i></i><i></i><i></i><i></i></span><span id="status"></span></div>
+      <div id="line">Waiting for the commentator…</div>
+    </div>
+  </div>
+
+  <div id="lights" hidden><span></span><span></span><span></span><span></span><span></span></div>
+
+  <div id="menu" class="overlay">
+    <div class="card">
+      <h1>LIGHTS <em>OUT</em></h1>
+      <p class="tag">An F1 race with a live AI commentator who roasts you when you go off track and hypes you when you win.</p>
+      <label>Driver name <input id="name" maxlength="16" value="Raahim" autocomplete="off" /></label>
+      <button id="start">START RACE</button>
+      <p class="keys">Drive with <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>. You start last. Turn your sound on.</p>
+      <p id="menu-status" class="status"></p>
+      <p class="powered">Commentary voiced live by an ElevenLabs agent</p>
+    </div>
+  </div>
+
+  <div id="results" class="overlay" hidden>
+    <div class="card">
+      <h1 id="result-title">CHEQUERED FLAG</h1>
+      <ol id="classification"></ol>
+      <button id="again">RACE AGAIN</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
