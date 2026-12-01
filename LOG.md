@@ -41,6 +41,7 @@ Add an entry each time you finish something, get stuck, or change plans. Newest 
 - Picked the idea: "Lights Out", a top-down F1 game with a live ElevenLabs commentator that roasts you off track and hypes you when you win.
 - Built the race engine (track, physics, 5 AI cars, laps, positions, events) and tested it headless: a simulated driver goes P6 to P1, goes off track, and finishes.
 - Switched the circuit to Spa-Francorchamps (real layout from GPS data) with corner names in the commentary; removed the off-track pop-up.
+- Made it easier to drive: smoothed steering, more grip, and a steering assist that follows the track when you are not steering.
 - Wired the commentator: each time the agent finishes a line, the game sends the next race update with sendUserMessage, so it never goes quiet. Mic stays muted.
 
 ## Decisions

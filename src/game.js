@@ -5,8 +5,10 @@ import { buildTrack, HALF_WIDTH } from "./track.js";
 export const DEFAULT_LAPS = 3;
 export const KMH = 0.5; // px/s -> km/h shown on screen
 
-const MAX_SPEED = 620, ACCEL = 430, BRAKE = 1050, REVERSE_MAX = 150, COAST = 0.28, TURN = 2.6;
-const GRASS_CAP = 230, GRASS_DRAG = 1.6, AI_ACCEL = 400, AI_BRAKE = 800, GRID_GAP = 58;
+const MAX_SPEED = 620, ACCEL = 430, BRAKE = 1050, REVERSE_MAX = 150, COAST = 0.28, TURN = 3.0;
+const STEER_RAMP = 6; // how fast the wheel turns (full lock in ~0.17s), so taps don't snap the car
+const ASSIST = 2.2; // rad/s of steering assist that follows the track when you're not steering
+const GRASS_CAP = 280, GRASS_DRAG = 1.2, AI_ACCEL = 400, AI_BRAKE = 800, GRID_GAP = 58;
 
 const AI_DRIVERS = [
   { name: "Marchetti", color: "#e10600", skill: 0.88 },
@@ -77,10 +79,20 @@ export function createRace({ playerName = "Rookie", aiPace = 0.95, laps = DEFAUL
     else p.speed -= p.speed * COAST * dt;
     if (p.speed > max) p.speed -= Math.min(p.speed - max, GRASS_DRAG * p.speed * dt);
     p.speed = Math.max(-REVERSE_MAX, Math.min(MAX_SPEED, p.speed));
-    const steer = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+    // Smoothed steering: the wheel ramps toward the key instead of snapping to full lock.
+    const want = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+    p.steer = p.steer ?? 0;
+    p.steer += Math.max(-STEER_RAMP * dt, Math.min(STEER_RAMP * dt, want - p.steer));
     const v = Math.abs(p.speed);
-    const rate = TURN * (1 - 0.35 * Math.min(1, v / MAX_SPEED)) * Math.min(1, v / 180);
-    p.angle += steer * rate * dt * (p.speed < 0 ? -1 : 1);
+    const rate = TURN * (1 - 0.15 * Math.min(1, v / MAX_SPEED)) * Math.min(1, v / 120);
+    p.angle += p.steer * rate * dt * (p.speed < 0 ? -1 : 1);
+    // Steering assist: when you're not steering, the car gently follows the track ahead.
+    if (want === 0 && p.speed > 40 && p.idx != null) {
+      const ahead = track.pointAt(track.cum[p.idx] + 70 + v * 0.2);
+      const aim = Math.atan2(ahead.y - p.y, ahead.x - p.x);
+      const err = Math.atan2(Math.sin(aim - p.angle), Math.cos(aim - p.angle));
+      p.angle += Math.max(-1, Math.min(1, err * 3)) * ASSIST * dt;
+    }
     p.x += Math.cos(p.angle) * p.speed * dt;
     p.y += Math.sin(p.angle) * p.speed * dt;
     locate(p);
