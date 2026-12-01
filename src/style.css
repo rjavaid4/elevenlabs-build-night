@@ -16,7 +16,7 @@ html, body { margin: 0; height: 100%; background: #111; color: var(--ink); font-
 #topbar div:first-child { border-radius: 6px 0 0 6px; } #topbar div:last-child { border-radius: 0 6px 6px 0; }
 #topbar small, #speed small { display: block; font-size: 11px; letter-spacing: 2px; opacity: 0.7; }
 #topbar b { font-size: 22px; font-variant-numeric: tabular-nums; }
-#speed { position: fixed; right: 260px; bottom: 30px; background: var(--panel); padding: 8px 18px; border-radius: 6px; text-align: center; }
+#speed { position: fixed; right: 16px; bottom: 196px; background: var(--panel); padding: 8px 18px; border-radius: 6px; text-align: center; }
 #speed b { font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
 
 #ticker { position: fixed; top: 86px; left: 50%; transform: translate(-50%, -20px); opacity: 0; transition: all 0.25s; font-weight: 900; font-size: 28px; letter-spacing: 3px; padding: 6px 22px; border-radius: 4px; background: #222; }
@@ -25,7 +25,7 @@ html, body { margin: 0; height: 100%; background: #111; color: var(--ink); font-
 #offtrack { position: fixed; top: 42%; left: 50%; transform: translate(-50%, -50%); font-size: 64px; font-weight: 900; color: #fff; background: var(--red); padding: 4px 34px; letter-spacing: 6px; animation: blink 0.5s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0.35; } }
 
-#commentary { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); width: min(760px, calc(100vw - 560px)); min-width: 360px; background: var(--panel); border-left: 5px solid var(--red); border-radius: 6px; padding: 10px 16px 14px; }
+#commentary { position: fixed; left: 16px; bottom: 16px; width: min(780px, calc(100vw - 290px)); background: var(--panel); border-left: 5px solid var(--red); border-radius: 6px; padding: 10px 16px 14px; }
 #live { font-size: 12px; letter-spacing: 2px; font-weight: 700; opacity: 0.85; display: flex; align-items: center; gap: 8px; }
 #live .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); animation: blink 1s steps(2) infinite; }
 #bars { display: inline-flex; gap: 3px; align-items: flex-end; height: 14px; margin-left: 4px; }

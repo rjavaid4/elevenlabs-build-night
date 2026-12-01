@@ -1,6 +1,7 @@
 import { createRace, formatTime, KMH } from "./game.js";
 import { createRenderer } from "./render.js";
 import { createCommentator } from "./commentator.js";
+import { playSound } from "./sounds.js";
 
 const params = new URLSearchParams(location.search);
 const AGENT_ID = params.has("nocomm") ? "" : params.get("agent") || import.meta.env.VITE_ELEVENLABS_AGENT_ID; // ?nocomm races without commentary
@@ -44,6 +45,8 @@ function onEvent(e) {
     const [label, kind] = TICKER[e.type];
     ticker(e.type === "overtake" ? `${label} — P${race.position}` : label, kind);
   }
+  const SFX = { start: "start", overtake: "cheer", lead: "cheer", off_track: "screech", finish: "finish" };
+  if (SFX[e.type]) playSound(SFX[e.type]);
   if (e.type === "finish") setTimeout(showResults, 2200);
 }
 
