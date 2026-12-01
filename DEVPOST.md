@@ -14,7 +14,7 @@ An F1 race at Spa-Francorchamps with a live AI commentator that never stops talk
 F1 commentary makes a race. I wanted a commentator who actually watches *you*: one who notices when you run wide at La Source and lets you hear about it, and loses their mind when you go from last to first.
 
 ### What it does
-Lights Out is a top-down F1 race in the browser on the real Spa-Francorchamps layout. You start last against 5 AI rivals over 3 laps. An ElevenLabs voice agent commentates the whole race live and never goes quiet. It roasts you when you go off track, lose places, crawl, or drive the wrong way. It hypes you on every overtake, when you take the lead, and at the chequered flag. Between big moments it analyzes the gaps and your pace, and it calls corners by name: Eau Rouge, the Kemmel Straight, Pouhon, the Bus Stop.
+Lights Out is an F1 race in the browser, in 3D with a chase camera (or top-down 2D), on the real Spa-Francorchamps layout. You start last against 5 AI rivals over 3 laps. An ElevenLabs voice agent commentates the whole race live and never goes quiet. It roasts you when you go off track, lose places, crawl, or drive the wrong way. It hypes you on every overtake, when you take the lead, and at the chequered flag. Between big moments it analyzes the gaps and your pace, and it calls corners by name: Eau Rouge, the Kemmel Straight, Pouhon, the Bus Stop.
 
 ### How I built it
 - **Game:** plain JavaScript + HTML canvas, built with Vite. The circuit is the real Spa layout from the open f1-circuits GPS dataset, smoothed into a spline. Car physics with smoothed steering and a steering assist; AI cars follow a racing line with braking zones; F1-style timing tower, start lights, and minimap.
@@ -31,7 +31,7 @@ How to drive a real-time voice agent from game state instead of a microphone, an
 Multiple camera angles, team radio from a race engineer agent, and real F1 data from OpenF1 for replaying real races.
 
 ## Built with
-javascript, html5, canvas, vite, elevenlabs, elevenlabs-agents, github-pages
+javascript, three.js, html5, canvas, vite, elevenlabs, elevenlabs-agents, github-pages
 
 ## ElevenLabs features used
 - **ElevenLabs Agents Platform:** a real-time conversational voice agent as the race commentator
