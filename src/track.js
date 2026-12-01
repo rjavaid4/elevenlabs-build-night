@@ -1,13 +1,9 @@
-// The circuit: a closed Catmull-Rom spline through control points, sampled into a centerline.
+// The circuit (Spa-Francorchamps): a closed Catmull-Rom spline through control points, sampled into a centerline.
+import { SPA_CONTROL as CONTROL, spaCorner } from "./spa.js";
 export const HALF_WIDTH = 80;
 
-const CONTROL = [
-  [480, 1900], [470, 1350], [500, 850], [700, 520], [1100, 420], [1500, 560],
-  [1750, 900], [2150, 950], [2550, 650], [2950, 700], [3050, 1150], [2700, 1450],
-  [2200, 1400], [1800, 1700], [1300, 2050], [800, 2200],
-];
-const PER_SEGMENT = 24;
-const START_POINT = [472, 1290]; // start/finish line on the main straight; the whole grid fits behind it
+const PER_SEGMENT = 6;
+const START_POINT = CONTROL[0]; // the dataset starts at the start/finish line
 
 // Must match the player's handling in game.js so the AI line is drivable.
 const MAX_SPEED = 620;
@@ -49,8 +45,8 @@ export function buildTrack() {
     const a = (i - 1 + N) % N, b = (i + 1) % N;
     return Math.atan2(y[b] - y[a], x[b] - x[a]);
   });
-  // "Turn N" label: nearest control point (0 = main straight).
-  const turn = seg.map((s) => Math.round(s) % n);
+  // Corner name at each sample (La Source, Eau Rouge, Pouhon...).
+  const corner = cum.map((c) => spaCorner(c / L));
 
   // Fastest speed the player's car can carry through each sample, then a braking pass.
   const ds = L / N;
@@ -99,5 +95,5 @@ export function buildTrack() {
 
   const xs = x.concat(), ys = y.concat();
   const bounds = { minX: Math.min(...xs) - 200, maxX: Math.max(...xs) + 200, minY: Math.min(...ys) - 200, maxY: Math.max(...ys) + 200 };
-  return { N, L, x, y, cum, angle, turn, limit, nearest, pointAt, bounds };
+  return { N, L, x, y, cum, angle, corner, limit, nearest, pointAt, bounds };
 }

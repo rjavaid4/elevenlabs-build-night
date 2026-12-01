@@ -6,7 +6,7 @@ import { playSound } from "./sounds.js";
 const params = new URLSearchParams(location.search);
 const AGENT_ID = params.has("nocomm") ? "" : params.get("agent") || import.meta.env.VITE_ELEVENLABS_AGENT_ID; // ?nocomm races without commentary
 const AI_PACE = Number(params.get("pace")) || 0.95; // ?pace=1.05 makes the AI faster
-const LAPS = Number(params.get("laps")) || 4;
+const LAPS = Number(params.get("laps")) || 3;
 
 const $ = (id) => document.getElementById(id);
 const canvas = $("game");
@@ -35,7 +35,7 @@ function ticker(text, kind) {
 
 const TICKER = {
   overtake: ["OVERTAKE", "good"], lead: ["P1 — RACE LEADER", "good"], lost_place: ["POSITION LOST", "bad"],
-  lost_lead: ["LEAD LOST", "bad"], off_track: ["OFF TRACK", "bad"], wrong_way: ["WRONG WAY", "bad"],
+  lost_lead: ["LEAD LOST", "bad"], wrong_way: ["WRONG WAY", "bad"],
   lap: ["LAP COMPLETE", ""], final_lap: ["FINAL LAP", "good"], slow: ["TOO SLOW", "bad"],
 };
 
@@ -67,7 +67,6 @@ function updateHud(dt) {
   $("timer").textContent = formatTime(t);
   $("best").textContent = formatTime(race.bestLap);
   $("kmh").textContent = Math.round(Math.abs(race.player.speed) * KMH);
-  $("offtrack").hidden = !(race.phase === "racing" && race.player.offTrack);
   towerClock -= dt;
   if (towerClock <= 0) { renderTower(); towerClock = 0.2; }
   const lights = $("lights");
@@ -139,3 +138,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+// Built and tested for Google Chrome.
+const isChrome = /Chrome\//.test(navigator.userAgent) && !/Edg\/|OPR\//.test(navigator.userAgent);
+$("browser-note").hidden = isChrome;

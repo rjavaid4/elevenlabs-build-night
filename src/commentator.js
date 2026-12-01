@@ -4,7 +4,7 @@ import { Conversation } from "@elevenlabs/client";
 import { formatTime } from "./game.js";
 
 const INSTRUCTION =
-  "[RACE UPDATE] Commentate on this right now in 1 to 3 short, punchy spoken sentences. " +
+  "[RACE UPDATE] Belgian Grand Prix at Spa-Francorchamps. Commentate on this right now in 1 to 3 short, punchy spoken sentences. " +
   "Roast mistakes ruthlessly but playfully, hype great driving like a champion, otherwise analyze the battle and the gaps. " +
   "Never ask questions and never mention updates or data.";
 
@@ -12,7 +12,7 @@ function describe(s) {
   if (s.phase !== "racing" && s.phase !== "finished") {
     return `${s.name} is on the grid in P${s.total}, dead last. The five red lights are coming on.`;
   }
-  const parts = [`${s.name} is P${s.position} of ${s.total}`, `lap ${s.lap} of ${s.totalLaps}`, `${s.kmh} km/h`, s.onTrack ? "on track" : "OFF TRACK on the grass"];
+  const parts = [`${s.name} is P${s.position} of ${s.total}`, `lap ${s.lap} of ${s.totalLaps}`, `${s.kmh} km/h`, s.onTrack ? `on track through ${s.corner}` : `OFF TRACK on the grass at ${s.corner}`];
   parts.push(s.ahead ? `${s.ahead.gap.toFixed(1)} seconds behind ${s.ahead.name} in P${s.position - 1}` : "leading the race");
   if (s.behind) parts.push(`${s.behind.name} is ${s.behind.gap.toFixed(1)} seconds behind`);
   if (s.bestLap) parts.push(`best lap ${formatTime(s.bestLap)}`);

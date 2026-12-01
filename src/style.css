@@ -22,7 +22,6 @@ html, body { margin: 0; height: 100%; background: #111; color: var(--ink); font-
 #ticker { position: fixed; top: 86px; left: 50%; transform: translate(-50%, -20px); opacity: 0; transition: all 0.25s; font-weight: 900; font-size: 28px; letter-spacing: 3px; padding: 6px 22px; border-radius: 4px; background: #222; }
 #ticker.show { opacity: 1; transform: translate(-50%, 0); }
 #ticker.good { background: #6a1b9a; } #ticker.bad { background: var(--red); }
-#offtrack { position: fixed; top: 42%; left: 50%; transform: translate(-50%, -50%); font-size: 64px; font-weight: 900; color: #fff; background: var(--red); padding: 4px 34px; letter-spacing: 6px; animation: blink 0.5s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0.35; } }
 
 #commentary { position: fixed; left: 16px; bottom: 16px; width: min(780px, calc(100vw - 290px)); background: var(--panel); border-left: 5px solid var(--red); border-radius: 6px; padding: 10px 16px 14px; }
@@ -56,3 +55,4 @@ html, body { margin: 0; height: 100%; background: #111; color: var(--ink); font-
 #classification li::marker { color: var(--red); }
 #classification li.me { color: #ffd400; }
 #classification .team { width: 6px; height: 18px; border-radius: 2px; display: inline-block; }
+.circuit { letter-spacing: 3px; color: #ffd400; font-weight: 700; font-size: 13px; margin: 0 0 10px; }

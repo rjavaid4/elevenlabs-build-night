@@ -14,13 +14,13 @@
   <div id="hud" hidden>
     <div id="tower"></div>
     <div id="topbar">
+      <div><small>BELGIAN GP</small><b>SPA</b></div>
       <div><small>LAP</small><b id="lap">1/4</b></div>
       <div><small>TIME</small><b id="timer">0:00.0</b></div>
       <div><small>BEST</small><b id="best">--</b></div>
     </div>
     <div id="speed"><b id="kmh">0</b><small>KM/H</small></div>
     <div id="ticker"></div>
-    <div id="offtrack" hidden>OFF TRACK</div>
     <div id="commentary">
       <div id="live"><span class="dot"></span>LIVE COMMENTARY<span id="bars"><i></i><i></i><i></i><i></i></span><span id="status"></span></div>
       <div id="line">Waiting for the commentator…</div>
@@ -31,12 +31,14 @@
 
   <div id="menu" class="overlay">
     <div class="card">
+      <p class="circuit">BELGIAN GRAND PRIX · CIRCUIT DE SPA-FRANCORCHAMPS</p>
       <h1>LIGHTS <em>OUT</em></h1>
       <p class="tag">An F1 race with a live AI commentator who roasts you when you go off track and hypes you when you win.</p>
       <label>Driver name <input id="name" maxlength="16" value="Raahim" autocomplete="off" /></label>
       <button id="start">START RACE</button>
       <p class="keys">Drive with <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>. You start last. Turn your sound on.</p>
       <p id="menu-status" class="status"></p>
+      <p id="browser-note" class="status" hidden>Open this in Google Chrome for the best experience.</p>
       <p class="powered">Commentary voiced live by an ElevenLabs agent</p>
     </div>
   </div>

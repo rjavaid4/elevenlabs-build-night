@@ -2,7 +2,7 @@
 // No DOM in here, so it can be tested in Node.
 import { buildTrack, HALF_WIDTH } from "./track.js";
 
-export const DEFAULT_LAPS = 4;
+export const DEFAULT_LAPS = 3;
 export const KMH = 0.5; // px/s -> km/h shown on screen
 
 const MAX_SPEED = 620, ACCEL = 430, BRAKE = 1050, REVERSE_MAX = 150, COAST = 0.28, TURN = 2.6;
@@ -175,7 +175,7 @@ export function createRace({ playerName = "Rookie", aiPace = 0.95, laps = DEFAUL
       grassTime += dt;
       if (grassTime > 0.25 && !offSince) {
         offSince = race.time;
-        emit("off_track", `${player.name} GOES OFF TRACK at turn ${track.turn[player.idx] || "1"}, onto the grass!`, 3);
+        emit("off_track", `${player.name} GOES OFF TRACK at ${track.corner[player.idx]}, onto the grass!`, 3);
       }
     } else {
       if (offSince) emit("back_on", `${player.name} rejoins after ${(race.time - offSince).toFixed(1)} seconds on the grass.`, 1);
@@ -232,6 +232,7 @@ export function createRace({ playerName = "Rookie", aiPace = 0.95, laps = DEFAUL
       totalLaps: TOTAL_LAPS,
       kmh: Math.round(Math.abs(player.speed) * KMH),
       onTrack: !player.offTrack,
+      corner: track.corner[player.idx],
       ahead: ahead ? { name: ahead.name, gap: gapTo(ahead) } : null,
       behind: behind ? { name: behind.name, gap: gapTo(behind) } : null,
       lastLap: race.lastLap,

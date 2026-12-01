@@ -8,6 +8,17 @@ export function createRenderer(canvas, track) {
   for (let i = 1; i < track.N; i++) path.lineTo(track.x[i], track.y[i]);
   path.closePath();
 
+  // Ardennes forest around Spa: trees anywhere that isn't too close to the track.
+  const trees = [];
+  let seed = 7;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const tb = track.bounds;
+  for (let k = 0; k < 2500 && trees.length < 700; k++) {
+    const tx = tb.minX - 400 + rand() * (tb.maxX - tb.minX + 800);
+    const ty = tb.minY - 400 + rand() * (tb.maxY - tb.minY + 800);
+    if (track.nearest(tx, ty).dist > HALF_WIDTH + 100) trees.push([tx, ty, 24 + rand() * 34]);
+  }
+
   const cam = { x: track.x[0], y: track.y[0], ready: false };
   let dpr = 1, W = 0, H = 0;
   function resize() {
@@ -106,6 +117,11 @@ export function createRenderer(canvas, track) {
     const vw = W / zoom, vh = H / zoom, x0 = cam.x - vw / 2, y0 = cam.y - vh / 2, band = 140;
     ctx.fillStyle = "#2a6430";
     for (let y = Math.floor(y0 / band / 2) * band * 2; y < y0 + vh; y += band * 2) ctx.fillRect(x0, y, vw, band);
+    for (const [tx, ty, r] of trees) {
+      if (tx < x0 - r || tx > x0 + vw + r || ty < y0 - r || ty > y0 + vh + r) continue;
+      ctx.fillStyle = "#1c4521"; ctx.beginPath(); ctx.arc(tx, ty, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#265a2b"; ctx.beginPath(); ctx.arc(tx - r * 0.25, ty - r * 0.25, r * 0.6, 0, Math.PI * 2); ctx.fill();
+    }
 
     ctx.lineJoin = "round";
     ctx.lineCap = "round";

@@ -1,6 +1,7 @@
 // Sound effects generated with the ElevenLabs Sound Effects API (scripts/make-sounds.sh).
 // Missing files are skipped, so the game works without them.
-const FILES = { start: "/sounds/start.mp3", cheer: "/sounds/cheer.mp3", screech: "/sounds/screech.mp3", finish: "/sounds/finish.mp3" };
+const base = import.meta.env.BASE_URL;
+const FILES = { start: `${base}sounds/start.mp3`, cheer: `${base}sounds/cheer.mp3`, screech: `${base}sounds/screech.mp3`, finish: `${base}sounds/finish.mp3` };
 const cache = {};
 
 export function playSound(name, volume = 0.45) {
