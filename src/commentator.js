@@ -1,6 +1,6 @@
 // Live commentary: every time the ElevenLabs agent finishes a line, send it the next race update,
 // so it never goes quiet. The mic stays muted: the agent only reacts to the game.
-import { Conversation } from "@elevenlabs/client";
+import { Conversation, stripAudioTags } from "@elevenlabs/client";
 import { formatTime } from "./game.js";
 
 const INSTRUCTION =
@@ -52,7 +52,7 @@ export function createCommentator({ agentId, getSnapshot, onLine, onStatus, onSp
         onDisconnect: () => { onStatus("off air"); clearInterval(watchdog); convo = null; },
         onError: (message) => { console.error("commentator error", message); onStatus("error"); },
         onMessage: ({ message, role, source }) => {
-          if ((role ?? (source === "ai" ? "agent" : "user")) === "agent") onLine(message);
+          if ((role ?? (source === "ai" ? "agent" : "user")) === "agent") onLine(stripAudioTags(message).trim());
         },
         onModeChange: ({ mode: next }) => {
           mode = next;
