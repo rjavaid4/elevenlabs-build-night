@@ -56,3 +56,4 @@ html, body { margin: 0; height: 100%; background: #111; color: var(--ink); font-
 #classification li.me { color: #ffd400; }
 #classification .team { width: 6px; height: 18px; border-radius: 2px; display: inline-block; }
 .circuit { letter-spacing: 3px; color: #ffd400; font-weight: 700; font-size: 13px; margin: 0 0 10px; }
+body.racing, body.racing canvas { cursor: none; }

@@ -125,7 +125,7 @@ export function createRenderer(canvas, track) {
 
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
-    ctx.strokeStyle = "#d9d9d9"; ctx.lineWidth = HALF_WIDTH * 2 + 22; ctx.stroke(path);
+    ctx.strokeStyle = "#d9d9d9"; ctx.lineWidth = HALF_WIDTH * 2 + 12; ctx.stroke(path);
     ctx.setLineDash([26, 26]); ctx.strokeStyle = "#d3202a"; ctx.stroke(path); ctx.setLineDash([]);
     ctx.strokeStyle = "#3a3a40"; ctx.lineWidth = HALF_WIDTH * 2; ctx.stroke(path);
     ctx.setLineDash([36, 44]); ctx.strokeStyle = "rgba(255,255,255,0.16)"; ctx.lineWidth = 3; ctx.stroke(path); ctx.setLineDash([]);

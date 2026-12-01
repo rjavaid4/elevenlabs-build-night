@@ -89,10 +89,13 @@ function showResults() {
   $("result-title").textContent = pos === 1 ? `${race.player.name.toUpperCase()} WINS!` : `P${pos} — ${pos <= 3 ? "PODIUM!" : "BETTER LUCK NEXT TIME"}`;
   $("classification").innerHTML = order.map((c) => `<li class="${c.isPlayer ? "me" : ""}"><span class="team" style="background:${c.color}"></span>${c.name}</li>`).join("");
   $("results").hidden = false;
+  document.body.classList.remove("racing");
 }
 
 // --- start -----------------------------------------------------------------
 $("start").addEventListener("click", async () => {
+  // Broadcast mode: full screen (must be requested right in the click) and no mouse cursor while racing.
+  document.documentElement.requestFullscreen?.().catch(() => {});
   const name = $("name").value.trim() || "Rookie";
   $("start").disabled = true;
   race = createRace({ playerName: name, aiPace: AI_PACE, laps: LAPS, onEvent });
@@ -119,6 +122,7 @@ $("start").addEventListener("click", async () => {
   }
   $("menu").hidden = true;
   $("hud").hidden = false;
+  document.body.classList.add("racing");
   race.startLights();
 });
 

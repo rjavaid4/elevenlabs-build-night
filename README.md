@@ -32,4 +32,6 @@ The agent's system prompt is in [agent/commentator-prompt.md](agent/commentator-
 ## Demo
 Video: _link coming_
 
+Devpost write-up: [DEVPOST.md](DEVPOST.md)
+
 Build log: [LOG.md](LOG.md)
